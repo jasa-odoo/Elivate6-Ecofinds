@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
   output   = "../src/generated/prisma"
@@ -14,10 +8,57 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model user{
-  id String @id @default(uuid())
-  name String
-  email String @unique
-  password String
-  Phone String?
+model User {
+  uid        String      @id @default(uuid())
+  name       String
+  email      String      @unique
+  password   String
+  phone      String?
+  listings   Listing[]
+  cartItems  Cart[]
+  purchases  Purchase[]
+}
+
+model Listing {
+  pid                  String      @id @default(cuid())
+  uid                  String
+  user                 User        @relation(fields: [uid], references: [uid])
+  cartItems            Cart[]
+  purchases            Purchase[]
+
+  productTitle         String?
+  productCategory      String?
+  productDescription   String?
+  price                Float?
+  quantity             Int         @default(1)
+  condition            String?
+  yearOfManufacture    Int?
+  brand                String?
+  model                String?
+  dimensions           String?
+  weight               Float?
+  material             String?
+  color                String?
+  originalPackaging    Boolean     @default(false)
+  manualIncluded       Boolean     @default(false)
+  workingConditionDesc String?
+
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+}
+
+model Cart {
+  cid     String   @id @default(uuid())
+  uid     String
+  user    User     @relation(fields: [uid], references: [uid])
+  pid     String
+  listing Listing  @relation(fields: [pid], references: [pid])
+}
+
+model Purchase {
+  cid     String   @id @default(uuid())
+  uid     String
+  user    User     @relation(fields: [uid], references: [uid])
+  pid     String
+  listing Listing  @relation(fields: [pid], references: [pid])
 }
