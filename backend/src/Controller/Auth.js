@@ -18,7 +18,7 @@ export const login = async (req ,res)=>{
 
 export const signup = async (req , res)=>{
     const {username , email , password} = req.body;
-    const user = await User.findOne({email});
+    // const user = await User.findOne({email});
     if(user){
         return res.status(400).json({msg:"User already exists , try Login"});
     }
@@ -26,4 +26,8 @@ export const signup = async (req , res)=>{
     // const newUser = new User({username , email , password:hashedPassword});
     // await newUser.save();
     const token = jwt.sign({id:newUser.id} , process.env.SECRET_JWT , {expiresIn: "30d"});
+}
+
+export const verifyLogin = async(req,res)=>{
+    
 }
