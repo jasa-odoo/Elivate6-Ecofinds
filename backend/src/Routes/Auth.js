@@ -1,7 +1,6 @@
 
 import express from "express";
-import { login, signup } from "../controllers/Auth.js";
-import { verifyLogin } from "../Controller/Auth.js";
+import { login , signup,verifyLogin } from "../Controller/Auth.js";
 
 const authRouter = express.Router();
 
