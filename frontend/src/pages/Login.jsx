@@ -20,7 +20,8 @@ const Login = () => {
 
     useEffect(()=>{
       const login = async()=>{
-        
+        const res = await axios.post("http://localhost:3000/");
+
       }
     },[])
 
