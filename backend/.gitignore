@@ -47,3 +47,5 @@ target/
 *.tmp
 *.bak
 *.lock
+
+/src/generated/prisma

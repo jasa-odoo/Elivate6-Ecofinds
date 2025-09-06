@@ -9,6 +9,7 @@
   "author": "Elevate-6",
   "license": "ISC",
   "dependencies": {
+    "@prisma/client": "^6.15.0",
     "bcrypt": "^6.0.0",
     "cookies": "^0.9.1",
     "cors": "^2.8.5",
