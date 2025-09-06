@@ -25,7 +25,8 @@ model Listing {
   user                 User        @relation(fields: [uid], references: [uid])
   cartItems            Cart[]
   purchases            Purchase[]
-
+  image String
+  keyword  keyword[]
   productTitle         String?
   productCategory      String?
   productDescription   String?
@@ -42,7 +43,6 @@ model Listing {
   originalPackaging    Boolean     @default(false)
   manualIncluded       Boolean     @default(false)
   workingConditionDesc String?
-
   createdAt            DateTime    @default(now())
   updatedAt            DateTime    @updatedAt
 }
@@ -61,4 +61,12 @@ model Purchase {
   user    User     @relation(fields: [uid], references: [uid])
   pid     String
   listing Listing  @relation(fields: [pid], references: [pid])
+}
+
+model keyword{
+  kid String @id @default(uuid())
+  keyword String
+  pid String
+  listing Listing  @relation(fields: [pid], references: [pid])
+  
 }

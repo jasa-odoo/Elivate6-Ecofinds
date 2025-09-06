@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 
-export const SECRET_KEY = process.env.SECRET_KEY;
+export const SECRET_KEY = process.env.SECRET_JWT;
 
 export const authenticateToken = (req, res, next) => {
     const authHeader = req.headers['authorization'];
@@ -9,7 +9,7 @@ export const authenticateToken = (req, res, next) => {
     if (!token) return res.sendStatus(401);
 
     jwt.verify(token, SECRET_KEY, (err, user) => {
-        if (err) return res.sendStatus(403);
+        if (err) return res.sendStatus(403).json({ message: "User timeout" });
         req.user = user;
         next();
     });
