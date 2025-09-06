@@ -59,5 +59,5 @@ try {
 }
 
 export const verifyLogin = async(req,res)=>{
-    res.status(200)
+    res.status(200).json({message:"hi"})
 }

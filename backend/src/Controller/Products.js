@@ -1,3 +1,6 @@
+import { PrismaClient } from '../generated/prisma/index.js';
+
+const prisma = new PrismaClient()
 import generateKeywords from "../Utils/Keywords";
 
 export const fetchAllProducts = async(req , res) => {
@@ -12,23 +15,25 @@ export const fetchAllProducts = async(req , res) => {
 
 export const postProducts = async(req ,res )=>{
     try {
-        const { name, description, price, category, image } = req.body;
+       const product_details= req.body;
 
-    // const product = await Product.create({
-    //     name,
-    //     description,
-    //     price,
-    //     category,
-    //     image
-        
-    // });
+    
+    const product = await prisma.listing.create({
+        data:{
+            product_details
+        }
+    })
 
-    const keywords = generateKeywords(name , description +category);
+    const keywords = generateKeywords(product.title , product.description +product.category);
 
-    // const keywordId = await keywords.create({
-    //     keywords[i],
-    //     productId.append(product.id), 
-    // });
+for (const word of keywords) {
+  await prisma.keyword.create({
+    data: {
+      keyword: word,
+      pid: product.id, 
+    },
+  });
+}
 
     res.status(201).json({"message":"Product added successfully","product":product})
     } catch (error) {
