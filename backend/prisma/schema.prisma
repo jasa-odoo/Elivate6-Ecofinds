@@ -15,9 +15,59 @@ datasource db {
 }
 
 model user{
-  id String @id @default(uuid())
+  uid String @id @default(uuid())
   name String
   email String @unique
   password String
-  Phone String?
+  phone String?
+  listing listing[]
+  cart cart[]
+  purchases purchases[]
+
 }
+
+model listing{
+  pid                       String   @id @default(cuid())
+  uid                     String
+  user user @relation(fields: [uid], references: [uid])
+  cart cart[]
+   purchases purchases[]
+  
+  productTitle             String?
+  productCategory          String?
+  productDescription       String?
+  price                    Float?
+  quantity                 Int @default(1)
+  condition                String?
+  yearOfManufacture        Int?        // optional
+  brand                    String?
+  model                    String?
+  dimensions               String?     // could also split into length, width, height as separate fields
+  weight                   Float?
+  material                 String?
+  color                    String?
+  originalPackaging        Boolean     @default(false)
+  manualIncluded           Boolean     @default(false)
+  workingConditionDesc     String?
+
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+}
+
+model cart{
+  cid String @id @default(uuid())
+  uid String
+  user user @relation(fields: [uid], references: [uid])
+  pid String
+  listing listing @relation(fields: [pid], references: [pid]) 
+}
+
+model purchases{
+  cid String @id @default(uuid())
+  uid String
+  user user @relation(fields: [uid], references: [uid])
+  pid String
+  listing listing @relation(fields: [pid], references: [pid]) 
+}
+
