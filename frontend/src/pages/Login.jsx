@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import axios from 'axios';
 
 const Login = () => {
   const [state, setState] = useState('Sign Up');
@@ -8,10 +9,27 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [error,seterror]= useState(false)
+  const [msg,setmsg]=useState('')
 
-  const onSubmitHandler = async (event) => {
-    event.preventDefault()
-
+  const onSubmitHandler = async () => {
+    try {
+      seterror(false)
+      await axios.post($`process.env("backend_url")auth/login`,{
+        name,
+        username,
+        password
+      }).then((e)=>{
+        setmsg('')
+      }).catch((e)=>{
+        setmsg(e)
+      })
+      
+    } catch (e) {
+      seterror(ture)
+      setmsg(e)
+    }
+    
     // Basic validation for confirm password
     if (state === 'Sign Up' && password !== confirmPassword) {
       alert('Passwords do not match!');
@@ -42,7 +60,7 @@ const Login = () => {
       <div className='flex flex-col gap-3 m-auto items-start p-8 min-w-[340px] sm:min-w-96 border rounded-xl text-zinc-600 text-sm shadow-lg'>
         <p className='text-2xl font-semibold'>{state === 'Sign Up' ? "Create Account" : "Login"}</p>
         <p>Please {state === 'Sign Up' ? "sign up" : "log in"} to Find EcoFinds.....</p>
-
+        {error?<div>{msg}</div>:<div>this is</div>}
         {
           state === 'Sign Up' && (
             <>
