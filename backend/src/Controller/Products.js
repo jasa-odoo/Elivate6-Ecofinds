@@ -16,10 +16,16 @@ export const fetchAllProducts = async (req, res) => {
 
 export const postProducts = async (req, res) => {
   try {
+    const userId = req.userId;
     const product_details = req.body;
+
+    if(!product_details.uid){
+        product_details.uid = userId;
+    }
 
     const product = await prisma.listing.create({
       data: {
+        
         product_details,
       },
     });
