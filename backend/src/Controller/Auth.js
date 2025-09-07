@@ -17,15 +17,16 @@ try {
             }
         })
         if(!user){
-            return res.status(404).json({msg:"User not found , try Signup"});
+            return res.status(404).json({message:"User not found , try Signup"});
         }
         const isMatch = await bcrypt.compare(password , user.password);
         if(!isMatch){
-            return res.status(400).json({msg:"Invalid credentials"});
+            return res.status(403).json({message:"Invalid credentials"});
         }
         const token = jwt.sign({id:user.id} , process.env.SECRET_JWT , {expiresIn: "30d"});
-        res.status(200).json({ token, user, messege: "Login Successfull , Redirecting..." });
+        res.status(200).json({ token, user, message: "Login Successfull , Redirecting..." });
 } catch (error) {
+  
     res.status(500).json({message:"internal server error"})
 }
 
@@ -38,7 +39,7 @@ try {
         
         const user =await prisma.user.findFirst({where:{email:email}})
         if(user){
-            return res.status(400).json({msg:"User already exists , try Login"});
+            return res.status(404).json({message:"User already exists , try Login"});
         }
         const hashedPassword = await bcrypt.hash(password , 10);
         // const newUser = new User({username , email , password:hashedPassword});
