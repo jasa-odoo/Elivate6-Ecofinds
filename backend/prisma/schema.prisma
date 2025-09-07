@@ -53,6 +53,7 @@ model Cart {
   user    User     @relation(fields: [uid], references: [uid])
   pid     String
   listing Listing  @relation(fields: [pid], references: [pid])
+  cartQuantity Int     @default(1)
 }
 
 model Purchase {
