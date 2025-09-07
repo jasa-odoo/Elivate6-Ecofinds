@@ -63,5 +63,5 @@ export const signup = async (req, res) => {
 };
 
 export const verifyLogin = async (req, res) => {
-  res.status(200).json({ message: "hi" });
+  res.status(404).json({ message: "hi" });
 };

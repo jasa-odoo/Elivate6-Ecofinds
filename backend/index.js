@@ -14,7 +14,10 @@ dotenv.config();
 app.use("/auth",authRouter);
 app.use("/user",authMiddleware,user_router)
 
-
+// app.post("/test" , (req,res)=>{
+//     res.status(404).json({message : "hello"})
+// }
+// )
 app.listen(3000,()=>{
 console.log("server started")
 })
