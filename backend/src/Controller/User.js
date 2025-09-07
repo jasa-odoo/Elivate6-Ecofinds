@@ -28,7 +28,7 @@ export const fetchUserInfo = async (req, res) => {
 
 export const updateUserInfo = async(req ,res )=>{
     const userId = req.userId;
-    const {name, email, password, phone, address, gender, dob, image} = req.body;
+    const {name, email, password, phone, image} = req.body;
     try {
         const user = await prisma.user.update({
             where: {
@@ -39,9 +39,6 @@ export const updateUserInfo = async(req ,res )=>{
                 email,
                 password,
                 phone,
-                address,
-                gender,
-                dob,
                 image
             }
         })
