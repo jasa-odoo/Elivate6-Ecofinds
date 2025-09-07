@@ -1,11 +1,13 @@
 import { PrismaClient } from '../generated/prisma/index.js';
+import generateKeywords from '../Utils/Keywords.js'
 
 const prisma = new PrismaClient()
 
 
 export const getProductsByKeywords = async(req ,res)=>{
     try {
-    const keywords = req.body;
+    const SearchString = req.body;
+    const keywords = generateKeywords(SearchString);
     const products = await prisma.keyword.findMany({
         where:{
             keyword:keywords
