@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-// import { PrismaClient } from '../generated/prisma' 
+// import { PrismaClient } from '../generated/prisma'
 // import { PrismaClient } from '@prisma/client';
-import { PrismaClient } from '../generated/prisma/index.js';
+import { PrismaClient } from "../generated/prisma/index.js";
 
 // const { PrismaClient } = pkg;
 const prisma = new PrismaClient()
@@ -59,6 +59,6 @@ try {
 
 }
 
-export const verifyLogin = async(req,res)=>{
-    res.status(200).json({message:"hi"})
-}
+export const verifyLogin = async (req, res) => {
+  res.status(404).json({ message: "hi" });
+};

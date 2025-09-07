@@ -7,7 +7,7 @@ const authRouter = express.Router();
 
 authRouter.post("/signup", signup);
 authRouter.post("/login", login);
-authRouter.post("/user/me",authMiddleware,verifyLogin);
+authRouter.post("/user/me",verifyLogin);
 
 
 
