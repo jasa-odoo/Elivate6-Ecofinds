@@ -5,7 +5,7 @@ const prisma = new PrismaClient()
 
 export const getProductsByKeywords = async(req ,res)=>{
     try {
-        const keywords = req.body;
+    const keywords = req.body;
     const products = await prisma.keyword.findMany({
         where:{
             keyword:keywords
