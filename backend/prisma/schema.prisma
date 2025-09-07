@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  uid        String      @id @default(uuid())
+  name       String
+  email      String      @unique
+  password   String
+  phone      String?
+  listings   Listing[]
+  cartItems  Cart[]
+  purchases  Purchase[]
+}
+
+model Listing {
+  pid                  String      @id @default(cuid())
+  uid                  String
+  user                 User        @relation(fields: [uid], references: [uid])
+  cartItems            Cart[]
+  purchases            Purchase[]
+  image String
+  keyword  keyword[]
+  productTitle         String?
+  productCategory      String?
+  productDescription   String?
+  price                Float?
+  quantity             Int         @default(1)
+  condition            String?
+  yearOfManufacture    Int?
+  brand                String?
+  model                String?
+  dimensions           String?
+  weight               Float?
+  material             String?
+  color                String?
+  originalPackaging    Boolean     @default(false)
+  manualIncluded       Boolean     @default(false)
+  workingConditionDesc String?
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+}
+
+model Cart {
+  cid     String   @id @default(uuid())
+  uid     String
+  user    User     @relation(fields: [uid], references: [uid])
+  pid     String
+  listing Listing  @relation(fields: [pid], references: [pid])
+}
+
+model Purchase {
+  cid     String   @id @default(uuid())
+  uid     String
+  user    User     @relation(fields: [uid], references: [uid])
+  pid     String
+  listing Listing  @relation(fields: [pid], references: [pid])
+}
+
+model keyword{
+  kid String @id @default(uuid())
+  keyword String
+  pid String
+  listing Listing  @relation(fields: [pid], references: [pid])
+  
+}
