@@ -1,7 +1,20 @@
+import { PrismaClient } from '../generated/prisma/index.js';
+
+// const { PrismaClient } = pkg;
+const prisma = new PrismaClient()
 export const findCartByUserId = async (req, res) => {
   try {
-    const { id } = req.body;
-    //   const cart = await Cart.findOne({ userId: id }).populate("Products");
+    
+    const userId = req.userId;
+    
+    const cart = await prisma.cart.findMany({
+      where: { uid: userId },
+      include: {
+        listing: {
+         
+        },
+      },
+    });
     res.json(cart);
   } catch (error) {
     console.log(error);
