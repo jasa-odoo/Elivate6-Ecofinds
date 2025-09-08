@@ -21,6 +21,8 @@ const Products = () => {
         console.log(error);
       }
     };
+
+    fetchAllProducts();
   }, []);
 
   // const { products } = useContext(AppContext) // ✅ using your AppContext products
