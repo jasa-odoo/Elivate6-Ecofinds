@@ -8,7 +8,7 @@ export const fetchAllProducts = async (req, res) => {
     const products = await prisma.listing.findMany();
 
     if(products !== null && products.length===0){
-      res.status(205).json({message: "No products on DB"});
+      res.status(200).json({message: "No products on DB"});
     }
     res
       .status(202)
