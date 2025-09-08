@@ -1,9 +1,9 @@
 
 import express from "express";
-import { fetchAllProducts ,postProducts } from "../Controller/Products";
+import { fetchAllProducts ,postProducts } from "../Controller/Products.js";
 
 
-const productRouter = express.Router();
+export const productRouter = express.Router();
 
 productRouter.get("/",fetchAllProducts);
 

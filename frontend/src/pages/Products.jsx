@@ -1,10 +1,20 @@
   import React, { useContext } from 'react'
+  import axios from 'axios'
+  import { useEffect ,useState} from 'react'
   import { useNavigate } from 'react-router-dom'
-  import { AppContext } from '../context/AppContext'
+//   import { AppContext } from '../context/AppContext'
 
-  const TopProducts = () => {
+  const Products = () => {
     const navigate = useNavigate()
-    const { products } = useContext(AppContext) // ✅ using your AppContext products
+    const [Products, setProducts] = useState([{}]);
+    useEffect(()=>{
+        const fetchAllProducts = async()=>{
+            const res = axios.get("http://localhost:3000/api/products")
+            
+        }
+    },[])
+
+    // const { products } = useContext(AppContext) // ✅ using your AppContext products
 
     return (
       <div className="flex flex-col items-center gap-4 my-16 text-gray-900 md:mx-10">
@@ -50,4 +60,4 @@
     )
   }
 
-  export default TopProducts
+  export default Products
