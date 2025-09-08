@@ -17,7 +17,6 @@ out/
 *.log
 
 # Env files
-.Env
 
 # IDE/editor
 .vscode/
