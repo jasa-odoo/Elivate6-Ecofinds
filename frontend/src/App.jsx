@@ -8,7 +8,7 @@ import Contact from './pages/Contact.jsx'
 import About from './pages/About.jsx'
 import Dashboard from './pages/DashBoard.jsx'
 import MyProfile from './pages/MyProfile.jsx'
-// import TopProducts from './components/TopProducts.jsx'
+import Products from './pages/Products.jsx'
 
 const App = () => {
   return (
@@ -17,7 +17,7 @@ const App = () => {
       {/* <Navbar/> */}
       <Routes>
         <Route path='/' element={<Home/>}/>
-         {/* <Route path='/products' element={<TopProducts/>}/> */}
+         <Route path='/products' element={<Products/>}/>
         <Route path='/contact' element={<Contact/>}/>
         <Route path='/dashboard' element={<Dashboard/>}/>
         <Route path='/about' element={<About/>}/>
