@@ -22,7 +22,7 @@ const App = () => {
         <Route path='/dashboard' element={<Dashboard/>}/>
         <Route path='/about' element={<About/>}/>
         <Route path='/login' element={<Login/>}/>
-        <Route path='/my-profile' element={<MyProfile/>}/>
+        <Route path='/myprofile' element={<MyProfile/>}/>
       </Routes>
       {/* <Footer/> */}
     </div>

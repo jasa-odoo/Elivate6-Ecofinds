@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react'
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
   const [state, setState] = useState('signup');
+  const navigate=useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
@@ -26,6 +28,8 @@ const Login = () => {
       name,email,password
     }).then((res)=>{
       localStorage.setItem('token',res.data.token)
+      navigate('/')
+      
     }).catch((e)=>{
       seterror(true);
       setmsg(e.response.data.message)
