@@ -1,11 +1,15 @@
 import { PrismaClient } from "../generated/prisma/index.js";
 
 const prisma = new PrismaClient();
-import generateKeywords from "../Utils/Keywords";
+import generateKeywords from "../Utils/Keywords.js";
 
 export const fetchAllProducts = async (req, res) => {
   try {
-    const products = Product.findAll();
+    const products = await prisma.listing.findMany();
+
+    if(products !== null && products.length===0){
+      res.status(200).json({message: "No products on DB"});
+    }
     res
       .status(202)
       .json({ message: "Products fetched successfully", products: products });

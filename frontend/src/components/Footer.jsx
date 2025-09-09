@@ -8,7 +8,7 @@ const Footer = () => {
         {/* --------Left------ */}
         <div>
           <p className="text-2xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-black via-slate-800 to-gray-700 bg-clip-text text-transparent drop-shadow-md">
-            EcoFinds
+            GreenTrade
           </p>
           <p className='w-full md:w-2/3 text-gray-600 leading-6'>EcoFinds is your trusted marketplace to buy and sell anything locally.
             Discover great deals, connect with buyers and sellers, and turn unused

@@ -8,6 +8,10 @@ import Contact from './pages/Contact.jsx'
 import About from './pages/About.jsx'
 import Dashboard from './pages/DashBoard.jsx'
 import MyProfile from './pages/MyProfile.jsx'
+import MyOrder from './pages/MyOrder.jsx'
+import MyListings from './pages/MyListings.jsx'
+import Cart from './pages/Cart.jsx'
+import AllProducts from './pages/AllProducts.jsx'
 // import TopProducts from './components/TopProducts.jsx'
 
 const App = () => {
@@ -22,7 +26,11 @@ const App = () => {
         <Route path='/dashboard' element={<Dashboard/>}/>
         <Route path='/about' element={<About/>}/>
         <Route path='/login' element={<Login/>}/>
-        <Route path='/myprofile' element={<MyProfile/>}/>
+        <Route path='/my-profile' element={<MyProfile/>}/>
+        <Route path='/cart' element={<Cart/>}/>
+        <Route path='/my-orders' element={<MyOrder/>}/>
+        <Route path='/my-listingsts' element={<MyListings/>}/>
+        <Route path='/products' element={<AllProducts/>}/>
       </Routes>
       {/* <Footer/> */}
     </div>

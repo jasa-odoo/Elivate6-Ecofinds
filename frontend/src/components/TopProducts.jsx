@@ -4,7 +4,7 @@
 
   const TopProducts = () => {
     const navigate = useNavigate()
-    const { products } = useContext(AppContext) // ✅ using your AppContext products
+    const { products } = useContext(AppContext)
 
     return (
       <div className="flex flex-col items-center gap-4 my-16 text-gray-900 md:mx-10">
