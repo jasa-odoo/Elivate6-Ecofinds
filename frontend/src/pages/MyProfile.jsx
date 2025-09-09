@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { useNavigate } from 'react-router-dom'
 
 const MyProfile = () => {
+  const navigate = useNavigate()
   const [userData, setUserData] = useState({
     name: "Raunak Saw",
     image: "https://plus.unsplash.com/premium_photo-1689568126014-06fea9d5d341?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cHJvZmlsZXxlbnwwfHwwfHx8MA%3D%3D", // random placeholder image
@@ -21,8 +23,10 @@ const MyProfile = () => {
   return (
     <div className='mx-4 sm:mx-[10%]'>
       <Navbar/>
-      <div className="max-w-lg flex flex-col gap-2 text-sm mx-4 ">
-      <img className="w-36 rounded" src={userData.image} alt="Profile" />
+      <div className="flex flex-col md:flex-row gap-10 items-start mt-6 p-5 ">
+      <img className="mt-3 w-120 rounded" src={userData.image} alt="Profile" />
+
+        <div className="max-w-lg flex flex-col gap-2 text-sm mx-4 ">
 
       {isEdit ? (
         <input
@@ -136,10 +140,10 @@ const MyProfile = () => {
       </div>
 
       {/* Button */}
-      <div className="mt-10">
+      <div className="mt-10 flex flex-col">
         {isEdit ? (
           <button
-            className="border border-indigo-500 px-8 py-2 rounded-full hover:bg-indigo-500 hover:text-white transition-all"
+            className="border border-bg-slate-600 px-8 py-2 rounded-full hover:bg-slate-600 hover:text-white transition-all"
             onClick={() => {
               setIsEdit(false);
             }}
@@ -148,16 +152,26 @@ const MyProfile = () => {
           </button>
         ) : (
           <button
-            className="border border-indigo-500 px-8 py-2 rounded-full hover:bg-indigo-500 hover:text-white transition-all"
+            className="border border-bg-slate-600 px-8 py-2 rounded-full hover:bg-slate-600 hover:text-white transition-all"
             onClick={() => {
               setIsEdit(true);
             }}
           >
             Edit
           </button>
+          
+          
         )}
+        <div  className='py-5'>
+        <button onClick={() => navigate('/my-listingsts')} className="border border-bg-slate-600 px-8 py-2 rounded-full hover:bg-slate-600 hover:text-white transition-all">My Listings</button>
+      <button onClick={() => navigate('/my-orders')} className="border border-bg-slate-600 px-8 py-2 rounded-full hover:bg-slate-600 hover:text-white transition-all">My Orders</button>
+        </div>
+        
       </div>
     </div>
+
+      </div>
+      
       <Footer/>
     </div>
     
@@ -165,3 +179,6 @@ const MyProfile = () => {
 };
 
 export default MyProfile;
+
+
+
