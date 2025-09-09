@@ -55,7 +55,6 @@ const Navbar = () => {
                   <p onClick={() => navigate('/my-profile')} className="hover:text-black cursor-pointer">My Profile</p>
                   <p onClick={() => navigate('/my-listingsts')} className="hover:text-black cursor-pointer">My Listings</p>
                   <p onClick={() => navigate('/my-orders')} className="hover:text-black cursor-pointer">My Order</p>
-                  <p onClick={() => navigate('/cart')} className="hover:text-black cursor-pointer">Cart</p>
                   <p onClick={() => setToken(false)} className="hover:text-black cursor-pointer">Logout</p>
                 </div>
               </div>
